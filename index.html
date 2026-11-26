@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Disputa de Largada F1 — A (Vermelho) vs P (Azul)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Banner de Queima de Largada no Topo */
+    #alerta-topo {
+      width: 95%;
+      max-width: 1100px;
+      background: linear-gradient(90deg, #b30000, #ff1a1a, #b30000);
+      color: #ffd700;
+      border: 3px solid #ffd700;
+      border-radius: 16px;
+      padding: 18px 25px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      box-shadow: 0 0 30px rgba(255, 26, 26, 0.6);
+    }
+
+    h1 { font-size: 2rem; margin-bottom: 8px; text-align: center; }
+    .subtitulo { color: #aaaaaa; margin-bottom: 20px; font-size: 1rem; text-align: center; }
+
+    /* Semáforo F1 Gigante */
+    .semaforo {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      width: 95%;
+      max-width: 1100px;
+      gap: 20px;
+      background: #1e1e1e;
+      padding: 35px 45px;
+      border-radius: 32px;
+      border: 4px solid #333;
+      margin-bottom: 35px;
+    }
+    .luz {
+      width: clamp(90px, 14vw, 160px);
+      height: clamp(90px, 14vw, 160px);
+      border-radius: 50%;
+      background-color: #3a0808;
+      transition: background-color 0.1s, box-shadow 0.1s;
+    }
+    .luz.acesa {
+      background-color: #ff1a1a;
+      box-shadow: 0 0 50px #ff1a1a;
+    }
+    .luz.verde {
+      background-color: #00ff66;
+      box-shadow: 0 0 50px #00ff66;
+    }
+
+    /* Placar / Times */
+    .arena {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      width: 100%;
+      max-width: 800px;
+      margin-bottom: 25px;
+    }
+    .card-time {
+      flex: 1;
+      max-width: 450px;
+      padding: 25px 20px;
+      border-radius: 16px;
+      text-align: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    /* Classe para esconder elementos */
+    .oculto {
+      display: none !important;
+    }
+    /* Vermelho mais vivo na Esquerda */
+    .time-vermelho {
+      background: linear-gradient(145deg, #ff1a1a, #cc0000);
+      border: 3px solid #ff4d4d;
+      box-shadow: 0 0 20px rgba(255, 26, 26, 0.35);
+    }
+    /* Azul na Direita */
+    .time-azul {
+      background: linear-gradient(145deg, #1a75ff, #0047b3);
+      border: 3px solid #4d94ff;
+      box-shadow: 0 0 20px rgba(26, 117, 255, 0.25);
+    }
+    .vencedor {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px #ffffff !important;
+    }
+
+    .nome-time { font-size: 1.8rem; font-weight: bold; margin-bottom: 10px; }
+    .tecla {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 16px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+    .placar { font-size: 1.4rem; font-weight: 600; }
+
+    /* Status */
+    .status-box {
+      background: #1e1e1e;
+      padding: 20px 35px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid #333;
+      min-width: 320px;
+    }
+    #status-titulo { font-size: 1.5rem; font-weight: bold; margin-bottom: 8px; color: #ffd700; }
+    #status-desc { color: #cccccc; font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+  <!-- BANNER DE ALERTA NO TOPO -->
+  <div id="alerta-topo" class="oculto"></div>
+
+  <h1>Largada F1 — A (Vermelho) vs P (Azul)</h1>
+  <p class="subtitulo">Esquerda: Time A (Vermelho) • Direita: Time P (Azul)</p>
+
+  <div class="semaforo">
+    <div class="luz" id="luz1"></div>
+    <div class="luz" id="luz2"></div>
+    <div class="luz" id="luz3"></div>
+    <div class="luz" id="luz4"></div>
+    <div class="luz" id="luz5"></div>
+  </div>
+
+  <div class="arena">
+    <!-- ESQUERDA: TIME VERMELHO -->
+    <div class="card-time time-vermelho" id="card-vermelho">
+      <div class="nome-time">Time Vermelho</div>
+      <div class="tecla">Tecla A</div>
+      <div class="placar"><span id="pontos-vermelho">0</span> vitória(s)</div>
+    </div>
+
+    <!-- DIREITA: TIME AZUL -->
+    <div class="card-time time-azul" id="card-azul">
+      <div class="nome-time">Time Azul</div>
+      <div class="tecla">Tecla P</div>
+      <div class="placar"><span id="pontos-azul">0</span> vitória(s)</div>
+    </div>
+  </div>
+
+  <div class="status-box">
+    <div id="status-titulo">Aguardando</div>
+    <div id="status-desc">Pressione Enter para iniciar a largada</div>
+  </div>
+
+  <script>
+    let estado = 'aguardando'; // aguardando, contagem, valendo, finalizado
+    let pontosVermelho = 0;
+    let pontosAzul = 0;
+    let tempoLargada = 0;
+    let timers = [];
+
+    const luzes = [
+      document.getElementById('luz1'),
+      document.getElementById('luz2'),
+      document.getElementById('luz3'),
+      document.getElementById('luz4'),
+      document.getElementById('luz5')
+    ];
+
+    const alertaTopo = document.getElementById('alerta-topo');
+    const statusTitulo = document.getElementById('status-titulo');
+    const statusDesc = document.getElementById('status-desc');
+    const cardVermelho = document.getElementById('card-vermelho');
+    const cardAzul = document.getElementById('card-azul');
+
+    function limparTimers() {
+      timers.forEach(t => clearTimeout(t));
+      timers = [];
+    }
+
+    function iniciarLargada() {
+      limparTimers();
+      estado = 'contagem';
+      cardVermelho.classList.remove('vencedor', 'oculto');
+      cardAzul.classList.remove('vencedor', 'oculto');
+      luzes.forEach(l => l.classList.remove('acesa', 'verde'));
+      alertaTopo.classList.add('oculto');
+
+      statusTitulo.textContent = 'Atenção...';
+      statusTitulo.style.color = '#ff4d4d';
+      statusDesc.textContent = 'Aguarde as luzes apagarem!';
+
+      // Acende as 5 luzes a cada 800ms
+      luzes.forEach((luz, index) => {
+        timers.push(setTimeout(() => {
+          luz.classList.add('acesa');
+        }, (index + 1) * 800));
+      });
+
+      // Apaga o vermelho e acende o verde em tempo aleatório entre 1s e 3.5s após a 5ª luz
+      const atrasoAleatorio = 4000 + Math.floor(Math.random() * 2500) + 1000;
+      timers.push(setTimeout(() => {
+        luzes.forEach(l => {
+          l.classList.remove('acesa');
+          l.classList.add('verde');
+        });
+        estado = 'valendo';
+        tempoLargada = performance.now();
+        statusTitulo.textContent = 'JÁ!';
+        statusTitulo.style.color = '#00ff66';
+        statusDesc.textContent = 'Pressione A ou P!';
+      }, atrasoAleatorio));
+    }
+
+    function registrarVitoria(time, motivo, queimou = false) {
+      limparTimers();
+      estado = 'finalizado';
+      luzes.forEach(l => l.classList.remove('acesa', 'verde'));
+
+      if (queimou) {
+        alertaTopo.textContent = motivo;
+        alertaTopo.classList.remove('oculto');
+        statusDesc.textContent = 'Pressione Enter para a próxima rodada.';
+      } else {
+        alertaTopo.classList.add('oculto');
+        statusDesc.textContent = `${motivo} • Pressione Enter para a próxima rodada.`;
+      }
+
+      if (time === 'vermelho') {
+        pontosVermelho++;
+        document.getElementById('pontos-vermelho').textContent = pontosVermelho;
+        cardVermelho.classList.add('vencedor');
+        cardAzul.classList.add('oculto');
+        statusTitulo.textContent = 'Ponto do Time Vermelho!';
+        statusTitulo.style.color = '#ff4d4d';
+      } else {
+        pontosAzul++;
+        document.getElementById('pontos-azul').textContent = pontosAzul;
+        cardAzul.classList.add('vencedor');
+        cardVermelho.classList.add('oculto');
+        statusTitulo.textContent = 'Ponto do Time Azul!';
+        statusTitulo.style.color = '#4d94ff';
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tecla = e.key.toLowerCase();
+
+      if (tecla === 'enter' && (estado === 'aguardando' || estado === 'finalizado')) {
+        iniciarLargada();
+        return;
+      }
+
+      if (tecla === 'a' || tecla === 'p') {
+        if (estado === 'contagem') {
+          // Queimou a largada: ponto para o adversário
+          if (tecla === 'a') {
+            registrarVitoria('azul', '🚨 Time Vermelho queimou a largada! 🚨', true);
+          } else {
+            registrarVitoria('vermelho', '🚨 Time Azul queimou a largada! 🚨', true);
+          }
+        } else if (estado === 'valendo') {
+          const reacao = Math.round(performance.now() - tempoLargada);
+          if (tecla === 'a') {
+            registrarVitoria('vermelho', `Tempo de reação: ${reacao}ms`, false);
+          } else {
+            registrarVitoria('azul', `Tempo de reação: ${reacao}ms`, false);
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
